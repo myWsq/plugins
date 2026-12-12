@@ -1,0 +1,5 @@
+{
+  "name": "git",
+  "version": "0.6.0",
+  "description": "Git commit, push, and pull-request workflows with a fixed safety floor: stage by name, refuse staged secrets, and — in the pull-request flow — never put a commit on the remote default branch."
+}

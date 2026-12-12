@@ -1,6 +1,6 @@
 {
   "name": "market",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Prepare and onboard Claude Code plugins into a user-selected marketplace using its delivery and contribution requirements.",
   "author": {
     "name": "Shuaiqi Wang",

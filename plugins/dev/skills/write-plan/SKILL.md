@@ -23,6 +23,8 @@ A requirement that genuinely decomposes may become a small **plan group** whose 
 
 ## Start contract
 
+On fx, resolve `dev:explore`, `dev:write-plan`, and `dev:execute-plan` as the `explore`, `write-plan`, and `execute-plan` skills from the `dev` mod. Open the selected skill through the toolbox, not a Claude slash command. If names collide, select the entry from `dev`. Respect fx permissions throughout. Use the current fx model for the orchestrator, not a Claude transcript. On fx, the execution tiers describe task difficulty, not model IDs: omit unsupported model overrides and report the fallback. Do not offer the optional top-tier audit on fx unless the required reviewer model is known to be available. A workspace snapshot is not permission to publish; on fx, leave the branch unpublished unless the user separately asks to publish.
+
 These four items must carry a resolved value before work passes to the next phase. Resolve them from the current request, earlier user decisions, and inspected facts; whatever is genuinely the user's to decide is put to them at `dev:explore`'s two fixed gates — the product confirmation for a perceptible change, and the departure check — and is never re-asked afterwards. Resolving internally applies to factual questions only; it never cancels either gate. Record the source of each result briefly in the handoff or plan. Do not create a separate state file.
 
 - **Direction and scope**: the decisions that affect the outcome. Answer from the request, the code, and local conventions wherever they settle it; grill out what they cannot settle one question at a time, and carry the result into the departure check.
@@ -263,7 +265,7 @@ from this section. Delete it if empty.
 
 ### 5. Plan audit
 
-Only when `Plan review: audit`. Otherwise skip to step 6.
+Only when `Plan review: audit`. Otherwise skip to step 6. On fx, if the top-tier reviewer is not known to be available, apply the dispatch failure rule in step 5.4; never silently substitute the default model or execute unreviewed.
 
 Skip it as well when the latest injected `<dev-orchestrator>` block (in Claude Code the plugin's hooks inject one at session start and when this skill starts) says `top-tier: yes`: the audit dispatches the top Claude tier, and a reviewer at the orchestrator's own tier is worse than none. Record `Plan review: audit — skipped, orchestrator already at the top tier` and go to step 6. Do not probe the model yourself; without a block, or with `top-tier: no`, run the review.
 

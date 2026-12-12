@@ -27,6 +27,11 @@ and `author.name`. Other native Claude fields are preserved without rewriting. E
 include its own `LICENSE`; the builder does not replace it with the builder's license. Plugins
 containing only commands, hooks, or MCP configuration do not need a skills directory.
 
+For plugins with `skills/`, the builder also makes a separate [fx mod](fx.md) at `fx/<name>/`.
+It contains the complete upstream tree plus a generated `mod.json` derived from the manifest.
+An existing upstream `mod.json` is a conflict; the builder never overwrites it. The release gate
+checks that the copy matches the versioned upstream tree, including file modes.
+
 The entire directory is published, including auxiliary scripts, binary resources, and the original
 manifest. File bytes and executable bits are preserved. Symlinks, Git submodules, Git LFS pointers,
 and secret files are prohibited. Individual files are limited to 32 MiB. Common credential paths

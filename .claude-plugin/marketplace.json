@@ -11,7 +11,7 @@
     {
       "name": "dev",
       "source": "./plugins/dev",
-      "version": "0.33.0",
+      "version": "0.34.0",
       "description": "Plan-driven software development with subagent delegation: explore, plan, execute, and review.",
       "author": {
         "name": "Shuaiqi Wang",
@@ -24,7 +24,7 @@
     {
       "name": "git",
       "source": "./plugins/git",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "description": "Git commit, push, and pull-request workflows with a fixed safety floor: stage by name, refuse staged secrets, and — in the pull-request flow — never put a commit on the remote default branch.",
       "author": {
         "name": "Shuaiqi Wang",
@@ -37,7 +37,7 @@
     {
       "name": "arch",
       "source": "./plugins/arch",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "description": "The owner's technology-selection knowledge base: decision frameworks with their reasons, one skill per domain.",
       "author": {
         "name": "Shuaiqi Wang",
@@ -50,7 +50,7 @@
     {
       "name": "market",
       "source": "./plugins/market",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "description": "Prepare and onboard Claude Code plugins into a user-selected marketplace using its delivery and contribution requirements.",
       "author": {
         "name": "Shuaiqi Wang",

@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "script=\"${FX_HOME:-$HOME/.fx}/mods/dev/hooks/context.mjs\"; if [ -f \"$script\" ]; then node \"$script\"; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "script=\"${FX_HOME:-$HOME/.fx}/mods/dev/hooks/context.mjs\"; if [ -f \"$script\" ]; then node \"$script\"; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "toolbox",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "script=\"${FX_HOME:-$HOME/.fx}/mods/dev/hooks/context.mjs\"; if [ -f \"$script\" ]; then node \"$script\"; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

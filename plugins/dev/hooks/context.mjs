@@ -123,10 +123,28 @@ async function transcriptModel(path) {
   }
 }
 
-// Session start and the allow-listed skill starts share the same gate; other events inject nothing.
+// fx binds explicit skills before tool dispatch. A toolbox open may instead use
+// a catalog location (skill:<namespace>:<index>/<name>). Neither proves mod
+// ownership, so these matches refresh workspace facts only, never PR eligibility.
+function fxSkill(input) {
+  if (input.hook_event_name === "UserPromptSubmit" && typeof input.prompt === "string") {
+    return /^\s*\$([a-z0-9-]+)(?=\s|$)/.exec(input.prompt)?.[1];
+  }
+  const tool = input.tool_input;
+  if (input.hook_event_name === "PreToolUse" && input.tool_name === "toolbox"
+      && typeof tool?.open === "string" && (tool.kind === undefined || tool.kind === "skill")
+      && tool.resource === undefined) {
+    return tool.open.replace(/^skill:[0-9a-f]{16}:\d+\//, "");
+  }
+}
+
 function skillOf(input) {
   const event = input.hook_event_name;
   if (event === "SessionStart") return { at: "session-start", skill: null };
+  if (input.fx_surface) {
+    const skill = `dev:${fxSkill(input)}`;
+    return WORKSPACE_SKILLS.has(skill) ? { at: skill, skill } : null;
+  }
   const skill = input.tool_input?.skill;
   if (event === "PreToolUse" && input.tool_name === "Skill" && WORKSPACE_SKILLS.has(skill)) return { at: skill, skill };
   return null;
@@ -141,7 +159,7 @@ async function orchestratorContext(input, at) {
 
 async function workspaceContext(input, at, execFileImpl) {
   const cwd = input.cwd || process.cwd();
-  const state = await inspectWorkspace(cwd, execFileImpl, input.hook_event_name === "PreToolUse");
+  const state = await inspectWorkspace(cwd, execFileImpl, input.hook_event_name !== "SessionStart");
   // `at` is either the literal session-start marker or one of the allow-listed skill names.
   return { cwd, state, text: `<dev-workspace at="${at}">\n${describeWorkspace(cwd, state)}\n</dev-workspace>` };
 }
@@ -204,12 +222,13 @@ export async function runHook(input, { env = process.env, execFileImpl = execFil
   if (!gate) return {};
   const event = input.hook_event_name;
   const [principles, workspace, orchestrator] = await Promise.all([
-    event === "SessionStart" ? principlesContext(env) : null,
+    event === "SessionStart" ? principlesContext(input.fx_surface ? {} : env) : null,
     workspaceContext(input, gate.at, execFileImpl),
-    gate.skill === null || ORCHESTRATOR_SKILLS.has(gate.skill) ? orchestratorContext(input, gate.at) : null
+    !input.fx_surface && (gate.skill === null || ORCHESTRATOR_SKILLS.has(gate.skill)) ? orchestratorContext(input, gate.at) : null
   ]);
   const republish = event === "SessionStart" && PUBLISH_RESTARTS.has(input.source) && workspace.state.kind === "linked";
-  const publish = gate.skill === PUBLISH_SKILL || republish ? await publishContext(workspace, gate.at, execFileImpl) : null;
+  const publish = !input.fx_surface && (gate.skill === PUBLISH_SKILL || republish)
+    ? await publishContext(workspace, gate.at, execFileImpl) : null;
   const parts = [principles, workspace.text, orchestrator, publish].filter(Boolean);
   return parts.length ? inject(event, parts.join("\n\n")) : {};
 }
