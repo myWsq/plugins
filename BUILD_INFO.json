@@ -1,5 +1,11 @@
 {
   "schemaVersion": 1,
-  "builderVersion": "0.47.1",
-  "sourceRevision": "e33e5d95fed9cf2f9b02beaad4a4c89d22c215dd"
+  "builderVersion": "0.48.0",
+  "namespacedMods": [
+    "dev",
+    "git",
+    "arch",
+    "market"
+  ],
+  "sourceRevision": "207989ce30d2367321b6d838d6ee039caf85f490"
 }

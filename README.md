@@ -12,9 +12,14 @@ A personal marketplace of reusable skills, MCP integrations, and agent workflows
 
 ## fx (experimental)
 
-From a local checkout of this generated repository, run `fx config set experimental.mods true`
-then `fx mod add ./plugins/dev`. Use `$explore` or browse `/skills`. See the
-[fx installation guide](docs/fx.md) for all five mods, updates, and optional dev hooks.
+Install or update all five mods from any directory (requires fx, Git and Node.js 22+):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/myWsq/plugins/main/install-fx.sh | sh
+```
+
+Review pending dev hooks with `fx hook list` before trusting them. Try `$dev-explore` or browse
+`/skills`. See [fx installation](docs/fx.md) for selecting mods, skipping hooks and local installs.
 
 ## Claude Code
 

@@ -142,8 +142,10 @@ function skillOf(input) {
   const event = input.hook_event_name;
   if (event === "SessionStart") return { at: "session-start", skill: null };
   if (input.fx_surface) {
-    const skill = `dev:${fxSkill(input)}`;
-    return WORKSPACE_SKILLS.has(skill) ? { at: skill, skill } : null;
+    const name = fxSkill(input);
+    if (!name?.startsWith("dev-")) return null;
+    const skill = `dev:${name.slice(4)}`;
+    return WORKSPACE_SKILLS.has(skill) ? { at: name, skill } : null;
   }
   const skill = input.tool_input?.skill;
   if (event === "PreToolUse" && input.tool_name === "Skill" && WORKSPACE_SKILLS.has(skill)) return { at: skill, skill };

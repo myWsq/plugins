@@ -7,7 +7,7 @@ description: "Commit and push the current branch to its upstream, without openin
 
 Commit, then push. Invoking this command is the explicit request to push.
 
-No pull request, no `git switch`, no `git checkout`, no new branch — this pushes whatever branch is already checked out, and the default branch is a legitimate target here. When the change belongs on a pull request instead, use `git:pr` (on fx, the `pr` skill from the `git` mod).
+No pull request, no `git switch`, no `git checkout`, no new branch — this pushes whatever branch is already checked out, and the default branch is a legitimate target here. When the change belongs on a pull request instead, use `git:pr`.
 
 ## 1. Commit
 
