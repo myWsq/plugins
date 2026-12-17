@@ -1,0 +1,19 @@
+{
+  "name": "memory",
+  "version": "0.2.0",
+  "description": "Share local Markdown memory across Claude Code, fx and agy, with project isolation, confirmed personal preferences and local Git history.",
+  "author": {
+    "name": "Shuaiqi Wang",
+    "email": "wsq961@outlook.com",
+    "url": "https://github.com/myWsq"
+  },
+  "homepage": "https://github.com/myWsq/plugins",
+  "repository": "https://github.com/myWsq/plugins-builder",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "markdown",
+    "recall",
+    "git"
+  ]
+}

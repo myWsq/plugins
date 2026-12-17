@@ -1,5 +1,5 @@
 {
   "name": "dev",
-  "version": "0.34.1",
+  "version": "0.35.0",
   "description": "Plan-driven software development with subagent delegation: explore, plan, execute, and review."
 }

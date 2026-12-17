@@ -31,7 +31,7 @@ the recorded source is then `dist/fx/`.
 The script enables experimental mods and installs all available mods without per-mod prompts.
 It updates existing installations and migrates old paths from this marketplace. Disabled,
 broken, or unrelated mods with the same name stop installation rather than being replaced.
-When installing `dev`, it also enables hooks and adds missing groups to your user hook file
+When installing `dev` or `memory`, it enables hooks and merges the selected groups into your user hook file
 without removing other groups. It never grants trust. Review `fx hook list` in the intended
 workspace and run `fx hook trust` yourself if you approve everything listed.
 
@@ -51,6 +51,7 @@ node install-fx.mjs --no-hooks
 | git | `fx mod add ./fx/git` | `$git-commit`, `$git-push`, `$git-pr`, `$git-clean` |
 | arch | `fx mod add ./fx/arch` | `$arch-web`, `$arch-server`, `$arch-monorepo` |
 | market | `fx mod add ./fx/market` | `$market-onboard` (for Claude Code marketplaces) |
+| memory | `fx mod add ./fx/memory` | `$memory-manage`, `$memory-review` |
 | gpt-image | `fx mod add ./fx/gpt-image` | `$gpt-image`, `$get-prompt-from-image` |
 
 In fx, use `/skills` to select by source when names collide. For example, send
@@ -73,6 +74,12 @@ fx mod add ./fx/dev
 
 Repeat for `git`, `arch`, and `market` if installed. `gpt-image` and its two skill names are
 unchanged. An existing dev hook configuration still points to the installed `dev` mod.
+
+## Optional memory hook
+
+See [Shared memory](memory.md) for the store, activation and Claude setup. The installer merges
+`fx/memory/hooks/fx.json` independently of dev. For manual installation enable experimental hooks,
+merge its `SessionStart` group once and review trust as below. Installing a mod alone is not enough.
 
 ## Optional dev hooks
 
@@ -109,5 +116,5 @@ aliases fall back to the host's default for implementation, not for a required a
 Update the source first (`git pull --ff-only` in the generated checkout, or rebuild `dist`),
 review changes to trusted scripts, then run `fx mod update dev` or the corresponding mod name.
 `fx mod disable dev` temporarily disables the mod; `fx mod remove dev` removes it. Remove the
-three groups you added from your hook file separately. Review any changes before trusting
+groups you added for that mod from your hook file separately. Review any changes before trusting
 that file again.

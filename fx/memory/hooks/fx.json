@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "script=\"${FX_HOME:-$HOME/.fx}/mods/memory/hooks/memory.mjs\"; if [ -f \"$script\" ]; then node \"$script\" hook fx; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

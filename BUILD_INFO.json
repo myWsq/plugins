@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "builderVersion": "0.48.0",
+  "builderVersion": "0.49.0",
   "namespacedMods": [
     "dev",
     "git",
     "arch",
-    "market"
+    "market",
+    "memory"
   ],
-  "sourceRevision": "207989ce30d2367321b6d838d6ee039caf85f490"
+  "sourceRevision": "f6cde7344d2e0f7fb442fee172edb5744f38dc32"
 }

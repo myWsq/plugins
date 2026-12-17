@@ -37,9 +37,9 @@ function migrate(old, source) {
   rmSync(backup, { recursive: true });
 }
 
-function prepareHooks() {
+function prepareHooks(names) {
   const path = join(home, "hooks.json");
-  const example = json(join(root, "fx/dev/hooks/fx.json"));
+  const examples = names.flatMap((name) => Object.entries(json(join(root, "fx", name, "hooks/fx.json")).hooks));
   const file = lstatSync(path, { throwIfNoEntry: false });
   if (file && !file.isFile()) throw new Error(`Refusing to replace ${path}`);
   const original = file ? readFileSync(path, "utf8") : null;
@@ -50,7 +50,7 @@ function prepareHooks() {
   }
   config.hooks ??= {};
   let changed = false;
-  for (const [event, groups] of Object.entries(example.hooks)) {
+  for (const [event, groups] of examples) {
     if (!(event in config.hooks)) config.hooks[event] = [];
     const current = config.hooks[event];
     if (!Array.isArray(current)) throw new Error(`Expected an array for ${event} in ${path}`);
@@ -84,7 +84,7 @@ function install() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     "no-hooks": { type: "boolean" }, help: { type: "boolean", short: "h" }
   } });
-  if (values.help) return console.log("Usage: node install-fx.mjs [--no-hooks] [mod ...] (default: all mods and dev hooks)");
+  if (values.help) return console.log("Usage: node install-fx.mjs [--no-hooks] [mod ...] (default: all mods and dev/memory hooks)");
   const { marketplace } = json(join(root, marker));
   const index = json(join(root, ".claude-plugin/marketplace.json"));
   const available = new Map();
@@ -106,7 +106,9 @@ function install() {
       throw new Error(`Not replacing disabled, broken or unrelated mod ${name}. Review fx mod show ${name} first.`);
     }
   }
-  const hooks = names.has("dev") && !values["no-hooks"] ? prepareHooks() : null;
+  // Never import hooks from an arbitrary external mod.
+  const selected = ["dev", "memory"].filter((name) => names.has(name));
+  const hooks = selected.length && !values["no-hooks"] ? prepareHooks(selected) : null;
   for (const name of names) {
     const source = available.get(name);
     const old = installed.get(name);

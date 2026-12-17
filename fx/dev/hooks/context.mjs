@@ -19,8 +19,16 @@ const TOP_TIER = /fable/i;
 const TRANSCRIPT_TAIL_BYTES = 512 * 1024;
 const execFileAsync = promisify(execFile);
 
+// A dev skill named as a whole word: not part of a longer name such as `dev-explorer` or `my-dev-explore`.
+const AGY_SKILL = /(?<![A-Za-z0-9_-])dev-(?:explore|write-plan|execute-plan)(?![A-Za-z0-9_-])/;
+
 function inject(event, text) {
   return { hookSpecificOutput: { hookEventName: event, additionalContext: text } };
+}
+
+// agy parses hook output strictly: any key besides these discards the whole result.
+function injectAgy(text) {
+  return { injectSteps: [{ systemMessage: { systemMessage: text } }] };
 }
 
 function pluginRootOf(env) {
@@ -219,7 +227,33 @@ async function publishContext(workspace, at, execFileImpl) {
   return `<dev-publish at="${at}">\n${lines.join("\n")}\n</dev-publish>`;
 }
 
-export async function runHook(input, { env = process.env, execFileImpl = execFileAsync } = {}) {
+// agy has no skill-start event. PreInvocation fires before every model call; only the first call
+// of a turn (`invocationNum` 0, which protojson omits as a zero value) that names a dev skill counts.
+// Like fx, a name is not proof of plugin identity, so agy never gets orchestrator or publish facts.
+function agySkill(input) {
+  if (input.hookEventName === "SessionStart") return "session-start";
+  if (input.hookEventName !== "PreInvocation" || typeof input.lastUserInput !== "string") return null;
+  const turn = input.invocationNum;
+  if (!(turn === undefined || turn === 0 || turn === "0")) return null;
+  return AGY_SKILL.exec(input.lastUserInput)?.[0] ?? null;
+}
+
+async function runAgyHook(input, execFileImpl) {
+  const at = agySkill(input);
+  if (!at) return {};
+  const paths = Array.isArray(input.workspacePaths) ? input.workspacePaths : [];
+  const cwd = typeof input.cwd === "string" && input.cwd ? input.cwd
+    : typeof paths[0] === "string" && paths[0] ? paths[0] : undefined;
+  const event = input.hookEventName;
+  const [principles, workspace] = await Promise.all([
+    event === "SessionStart" ? principlesContext({}) : null,
+    workspaceContext({ hook_event_name: event, cwd }, at, execFileImpl)
+  ]);
+  return injectAgy([principles, workspace.text].filter(Boolean).join("\n\n"));
+}
+
+export async function runHook(input, { env = process.env, execFileImpl = execFileAsync, host } = {}) {
+  if (host === "agy") return input && typeof input === "object" ? runAgyHook(input, execFileImpl) : {};
   const gate = input && typeof input === "object" ? skillOf(input) : null;
   if (!gate) return {};
   const event = input.hook_event_name;
@@ -242,7 +276,8 @@ if (process.argv[1] && await realpath(resolve(process.argv[1])).catch(() => null
       raw += chunk;
       if (raw.length > 1_048_576) throw new Error("input too large");
     }
-    process.stdout.write(`${JSON.stringify(await runHook(JSON.parse(raw)))}\n`);
+    // Claude Code and fx pass no argument; agy's hook command passes `agy`.
+    process.stdout.write(`${JSON.stringify(await runHook(JSON.parse(raw), { host: process.argv[2] }))}\n`);
   } catch {
     // Never echo stdin or filesystem paths; a failed snapshot injects nothing and blocks nothing.
     process.stdout.write("{}\n");

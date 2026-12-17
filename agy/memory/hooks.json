@@ -1,0 +1,7 @@
+{
+  "memory-recall": {
+    "SessionStart": [
+      { "type": "command", "command": "node hooks/memory.mjs hook agy", "timeout": 10 }
+    ]
+  }
+}

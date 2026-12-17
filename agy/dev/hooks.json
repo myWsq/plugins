@@ -1,0 +1,10 @@
+{
+  "dev-context": {
+    "SessionStart": [
+      { "type": "command", "command": "node hooks/context.mjs agy", "timeout": 10 }
+    ],
+    "PreInvocation": [
+      { "type": "command", "command": "node hooks/context.mjs agy", "timeout": 10 }
+    ]
+  }
+}
