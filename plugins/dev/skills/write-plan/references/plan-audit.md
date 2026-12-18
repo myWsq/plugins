@@ -14,6 +14,23 @@ Always pass the tier explicitly. A subagent dispatched without a `model`
 inherits yours, and a reviewer running at or below the model it reviews is
 worse than none.
 
+On agy, the reviewer is a worker of agy's `swarm` tool, not a generic
+subagent. Add it with `swarm{action:"add", name:"<name>", model:"gemini-4-carbon-high", brief:"<audit brief>"}`,
+where the brief is the one this reference describes and the name is a
+lowercase one of at most 24 characters not used before in this session, such
+as `audit-` plus a short plan slug; pass no `workspace` argument, so it reads
+your working copy. The brief is posted on the swarm's board where every
+member can read it, so it carries no secrets. Beyond the brief below, tell
+the worker to change nothing and to post one final message that starts
+`@coordinator [done]` followed by its findings. End your turn after the add:
+the board tools are not available until the next turn, and that post wakes
+you. Read the answer with `read_board`. Send a reconcile call, when one is
+needed, to the same worker with `post_message{text:"@<name> …"}` and wait for
+its reply with `swarm_wait`. Kill the worker with
+`swarm{action:"kill", name:"<name>"}` once the plan is settled. A refused
+add — the model refused, its quota exhausted, or no `swarm` tool — is a
+dispatch failure: never run the audit on another model.
+
 ## The brief
 
 There is no reviewer agent definition and no prompt template. Write the brief

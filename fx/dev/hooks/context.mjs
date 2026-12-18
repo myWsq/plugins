@@ -14,8 +14,12 @@ const PUBLISH_SKILL = "dev:execute-plan";
 // A long execution may compact or resume before it closes; the verdict must be there at close.
 const PUBLISH_RESTARTS = new Set(["compact", "resume"]);
 const HOST = /^[a-zA-Z0-9](?:[a-zA-Z0-9.-]{0,252}[a-zA-Z0-9])?$/;
-// The top Claude tier the plan audit dispatches; an orchestrator already there gains nothing from it.
+// The top tier the plan audit dispatches — fable on Claude Code, carbon on agy; an orchestrator
+// already there gains nothing from it.
 const TOP_TIER = /fable/i;
+const AGY_TOP_TIER = /carbon/i;
+// agy names the model for display, such as `Gemini 4 Neon (High)`, so spaces and parentheses are allowed.
+const AGY_MODEL = /^[A-Za-z0-9 ()._:/-]{1,200}$/;
 const TRANSCRIPT_TAIL_BYTES = 512 * 1024;
 const execFileAsync = promisify(execFile);
 
@@ -164,7 +168,11 @@ async function orchestratorContext(input, at) {
   const declared = input.hook_event_name === "SessionStart" && typeof input.model === "string" && MODEL.test(input.model) ? input.model : null;
   const model = declared ?? await transcriptModel(input.transcript_path);
   if (!model) return null;
-  return `<dev-orchestrator at="${at}">\nmodel: ${model}\ntop-tier: ${TOP_TIER.test(model) ? "yes" : "no"}\n</dev-orchestrator>`;
+  return orchestratorBlock(at, model, TOP_TIER.test(model));
+}
+
+function orchestratorBlock(at, model, topTier) {
+  return `<dev-orchestrator at="${at}">\nmodel: ${model}\ntop-tier: ${topTier ? "yes" : "no"}\n</dev-orchestrator>`;
 }
 
 async function workspaceContext(input, at, execFileImpl) {
@@ -229,7 +237,9 @@ async function publishContext(workspace, at, execFileImpl) {
 
 // agy has no skill-start event. PreInvocation fires before every model call; only the first call
 // of a turn (`invocationNum` 0, which protojson omits as a zero value) that names a dev skill counts.
-// Like fx, a name is not proof of plugin identity, so agy never gets orchestrator or publish facts.
+// Like fx, a name is not proof of plugin identity, so agy never gets publish facts. The orchestrator
+// block is built from the payload's own `modelName`, never a transcript, at session start and when
+// `dev-explore` or `dev-write-plan` is named, as on Claude Code.
 function agySkill(input) {
   if (input.hookEventName === "SessionStart") return "session-start";
   if (input.hookEventName !== "PreInvocation" || typeof input.lastUserInput !== "string") return null;
@@ -249,7 +259,9 @@ async function runAgyHook(input, execFileImpl) {
     event === "SessionStart" ? principlesContext({}) : null,
     workspaceContext({ hook_event_name: event, cwd }, at, execFileImpl)
   ]);
-  return injectAgy([principles, workspace.text].filter(Boolean).join("\n\n"));
+  const model = typeof input.modelName === "string" && AGY_MODEL.test(input.modelName) ? input.modelName : null;
+  const orchestrator = model && at !== "dev-execute-plan" ? orchestratorBlock(at, model, AGY_TOP_TIER.test(model)) : null;
+  return injectAgy([principles, workspace.text, orchestrator].filter(Boolean).join("\n\n"));
 }
 
 export async function runHook(input, { env = process.env, execFileImpl = execFileAsync, host } = {}) {

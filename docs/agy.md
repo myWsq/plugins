@@ -1,6 +1,7 @@
 # agy plugins
 
-Tested with agy (the Antigravity CLI) 1.5.32. Every plugin with skills ships a native agy plugin
+Tested with agy (the Antigravity CLI) 1.5.32; the dev skills' `swarm` dispatch was measured on
+agy 1.6.0. Every plugin with skills ships a native agy plugin
 at `agy/<name>/` in the generated marketplace. The build and the marketplace release do not
 change your agy settings.
 
@@ -67,13 +68,24 @@ nothing and blocks nothing.
   `dev-write-plan` or `dev-execute-plan` as a whole word, a refreshed snapshot
   (`<dev-workspace at="dev-explore">` and so on) with the count of pending changes. Every other
   model call gets nothing.
+- dev, `SessionStart` and `PreInvocation`: the session model agy reports, as
+  `<dev-orchestrator>` with `model` and `top-tier` (`yes` for a Carbon model), at session start and
+  when the turn names `dev-explore` or `dev-write-plan`; a turn naming `dev-execute-plan` gets
+  none. A model name with characters outside letters, digits, spaces and `( ) . _ : / -` drops
+  the block.
 - memory, `SessionStart`: the shared memory instructions, the latest personal and project
   indexes, and the helper command for this conversation. See [Shared memory](memory.md).
 
-The dev hooks never report the orchestrator model or whether a pull request can be opened. On agy
-the dev skills leave the branch unpublished unless you separately ask to publish, describe
-execution tiers by difficulty, and offer the top-tier plan audit only when its reviewer model is
-known to be available.
+The dev hooks never report whether a pull request can be opened, so on agy the dev skills leave
+the branch unpublished unless you separately ask to publish.
+
+On agy the dev skills offer the execution tiers `hydrogen` (`gemini-4-hydrogen-high`), `neon`
+(`gemini-4-neon-high`) and `carbon` (`gemini-4-carbon-high`), in the positions Claude Code gives
+`sonnet`, `opus` and `fable`. A delegated run is a worker of agy's `swarm` tool pinned to the
+tier's model id, and the plan audit is offered with a Carbon reviewer unless the orchestrator
+already runs on Carbon. When agy refuses the model or its quota is exhausted, execution falls back
+to the orchestrator itself and an audit stops the run; neither switches to another model. `swarm`
+is a preview feature, and every worker uses your quota for its model.
 
 Known gap: when the model starts a dev skill on its own, without your message naming it, no hook
 fires, so the skill works from the session-start snapshot or inspects Git itself.

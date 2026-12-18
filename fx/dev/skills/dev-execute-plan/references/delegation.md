@@ -38,6 +38,8 @@ The prompt contains:
 
 ## Dispatch
 
+On agy, dispatch, monitor and revise as `references/swarm-dispatch.md` describes, in place of this section's dispatch rules and the "Monitor" and "Revise" sections below; the "Prompt" section above, "Concurrent units", "Serial fallback" and the revision limit still apply.
+
 Dispatch via the host's subagent/task-spawning tool (such as Claude Code's `Agent` tool or an equivalent):
 
 - Pass the full prompt as the subagent's task.
