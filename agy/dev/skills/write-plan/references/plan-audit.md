@@ -1,6 +1,6 @@
 # Plan Audit Contract
 
-Use this reference when `dev-write-plan` runs step 5 under `Plan review: audit`.
+Use this reference when `dev:write-plan` runs step 5 under `Plan review: audit`.
 Nothing else dispatches this reviewer, and there is no user-invoked path into
 it: a user who wants a second opinion while exploring or planning has the
 host's own facilities for that.

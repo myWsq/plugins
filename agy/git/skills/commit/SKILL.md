@@ -1,15 +1,13 @@
 ---
-name: git-push
-description: "Commit and push the current branch to its upstream, without opening a PR or changing branches. Use when the user asks to commit and push in one step, or says things like \"commit and push\", \"提交并推送\", \"push this up\". Pushes the branch that is already checked out, including the default branch."
+name: commit
+description: "Commit and push with a fixed safety floor — stage by name, refuse staged secrets, match the repository's message style. Use when the user asks to commit, save, or push code (e.g. \"commit this\", \"提交代码\", \"push my changes\")."
 ---
 
-# git-push
+# git:commit
 
-Commit, then push. Invoking this command is the explicit request to push.
+Committing and pushing run the same flow every time: stage only what belongs to this change, refuse to commit secrets, and write a message that explains why.
 
-No pull request, no `git switch`, no `git checkout`, no new branch — this pushes whatever branch is already checked out, and the default branch is a legitimate target here. When the change belongs on a pull request instead, use `git-pr`.
-
-## 1. Commit
+## The commit flow
 
 This flow mirrors the host's standard commit workflow, spelled out so it holds identically on every host.
 
@@ -22,10 +20,4 @@ This flow mirrors the host's standard commit workflow, spelled out so it holds i
 7. If a pre-commit hook fails, retry once. If the hook modified files, amend only when the commit is your own and unpushed.
 8. Push only when the user explicitly asked to push — invoking a command whose job includes pushing counts as asking; otherwise default to commit-only. Never `git push --force`, never amend pushed commits, and never use `git reset --hard` to discard work.
 
-## 2. Push
-
-`git push`. If the branch has no upstream, `git push -u origin HEAD` to set it.
-
-## 3. Report
-
-The commit message, the hash, and the push destination (remote and branch).
+Report the commit message, the hash, and whether it was pushed.

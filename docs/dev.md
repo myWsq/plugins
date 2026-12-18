@@ -5,8 +5,8 @@
 The division of labor: the orchestrating agent clarifies what the consumer of the change will see and do, explores the code, grills the requirement into a converged direction, writes the plan, and reviews the result. The orchestrator implements the plan itself when the task needs no tier other than its own, and delegates to a host subagent on another tier — or on its own tier when the work runs concurrently.
 
 For fx, see [mod installation and optional hooks](fx.md). Invoke `$dev-explore`, `$dev-write-plan`, or
-`$dev-execute-plan`. For agy, see [plugin installation and hooks](agy.md), and name `dev-explore`,
-`dev-write-plan`, or `dev-execute-plan` in your message. The automatic PR exception described below
+`$dev-execute-plan`. For agy, see [plugin installation and hooks](agy.md), and invoke `/dev:explore`,
+`/dev:write-plan`, or `/dev:execute-plan`. The automatic PR exception described below
 requires a Claude publish block; fx and agy workspace hooks never grant it.
 
 ## Skills

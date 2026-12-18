@@ -1,6 +1,6 @@
 # Delegation Contract
 
-Use this reference when `dev-execute-plan` delegates implementation to a subagent of the host environment. Self-execution does not use this path.
+Use this reference when `dev:execute-plan` delegates implementation to a subagent of the host environment. Self-execution does not use this path.
 
 A subagent runs inside the host's existing permission envelope and needs no extra consent.
 

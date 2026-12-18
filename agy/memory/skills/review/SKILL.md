@@ -1,11 +1,11 @@
 ---
-name: memory-review
+name: review
 description: "Review and prune shared memory: find stale, duplicate, contradictory or misplaced memories, propose merges and repair indexes after manual edits."
 ---
 
 # Review shared memory
 
-Load $memory-manage for the helper protocol, scope and consent rules. Use only the active project and personal scopes. Never scan other projects, private agent directories, transcripts or history.
+Load /memory:manage for the helper protocol, scope and consent rules. Use only the active project and personal scopes. Never scan other projects, private agent directories, transcripts or history.
 
 1. List topics in the requested scope (default: project). Check for overlapping global preferences. Read the topics involved in each suspected conflict, not every topic by default. An empty scope needs no changes.
 2. Summarize proposed changes by scope: keep, replace, merge, forget or promote. Explain the evidence. Do not discard a fact just because it is old or a narrower exception differs from a general preference. Flag uncertain facts for the user to resolve.

@@ -1,5 +1,5 @@
 ---
-name: memory-manage
+name: manage
 description: "Use shared personal and project memory across sessions. Recall background, automatically save durable feedback and decisions, and handle requests to remember, correct, list or forget facts."
 ---
 
@@ -42,4 +42,4 @@ Run the exact helper command with a single JSON object on standard input, using 
 
 - `list` returns topic summaries. `get` returns the Markdown text and revision, or null. `put` takes a complete replacement body without frontmatter. Use `revision: null` only to create; otherwise supply the exact revision from `get`. IDs are stable lowercase ASCII slugs up to 120 characters, starting with a letter or digit; internal hyphens and underscores are allowed. `memory` is reserved. Keep descriptions to one informative line, at most 240 characters.
 - For approved global changes use `"scope":"global","confirmed":true` in `put` or `forget`. The flag records your check; it does not replace asking.
-- `{"op":"refresh","scope":"project"}` rebuilds the derived index after manual edits. Do not hand-edit the index or modify Git history. Forgetting removes current recall, not local historical versions. Use $memory-review for consolidation.
+- `{"op":"refresh","scope":"project"}` rebuilds the derived index after manual edits. Do not hand-edit the index or modify Git history. Forgetting removes current recall, not local historical versions. Use /memory:review for consolidation.

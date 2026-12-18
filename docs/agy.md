@@ -41,17 +41,18 @@ ends with `agy plugin list`.
 
 | Plugin | Skills |
 | --- | --- |
-| dev | `dev-explore`, `dev-write-plan`, `dev-execute-plan` |
-| git | `git-commit`, `git-push`, `git-pr`, `git-clean` |
-| arch | `arch-web`, `arch-server`, `arch-monorepo` |
-| market | `market-onboard` (for Claude Code marketplaces) |
-| memory | `memory-manage`, `memory-review` |
+| dev | `explore`, `write-plan`, `execute-plan` |
+| git | `commit`, `push`, `pr`, `clean` |
+| arch | `web`, `server`, `monorepo` |
+| market | `onboard` (for Claude Code marketplaces) |
+| memory | `manage`, `review` |
 | gpt-image | `gpt-image`, `get-prompt-from-image` |
 
-The skills carry the same names and text as the fx mods. Name a skill in your message, for example
-`Use dev-explore: how does the build work?`. The external [gpt-image](gpt-image.md) plugin includes
-the upstream runtime; it still needs its own dependencies and credentials. Installing a plugin does
-not convert Claude agents, commands, or MCP configuration into agy equivalents.
+The skills carry the same names and text as the Claude Code plugins. agy namespaces them by
+plugin, so invoke one as `/<plugin>:<skill>`, for example `/dev:explore how does the build work?`.
+The external [gpt-image](gpt-image.md) plugin includes the upstream runtime; it still needs its
+own dependencies and credentials. Installing a plugin does not convert Claude agents, commands, or
+MCP configuration into agy equivalents.
 
 ## Hooks
 
@@ -64,13 +65,13 @@ nothing and blocks nothing.
 
 - dev, `SessionStart`: the working principles (`<dev-principles>`) and a Git workspace snapshot
   (`<dev-workspace at="session-start">`), the same two blocks Claude Code gets at session start.
-- dev, `PreInvocation`: on the first model call of a turn whose message names `dev-explore`,
-  `dev-write-plan` or `dev-execute-plan` as a whole word, a refreshed snapshot
-  (`<dev-workspace at="dev-explore">` and so on) with the count of pending changes. Every other
+- dev, `PreInvocation`: on the first model call of a turn whose message names `dev:explore`,
+  `dev:write-plan` or `dev:execute-plan` as a whole word, a refreshed snapshot
+  (`<dev-workspace at="dev:explore">` and so on) with the count of pending changes. Every other
   model call gets nothing.
 - dev, `SessionStart` and `PreInvocation`: the session model agy reports, as
   `<dev-orchestrator>` with `model` and `top-tier` (`yes` for a Carbon model), at session start and
-  when the turn names `dev-explore` or `dev-write-plan`; a turn naming `dev-execute-plan` gets
+  when the turn names `dev:explore` or `dev:write-plan`; a turn naming `dev:execute-plan` gets
   none. A model name with characters outside letters, digits, spaces and `( ) . _ : / -` drops
   the block.
 - memory, `SessionStart`: the shared memory instructions, the latest personal and project
@@ -90,12 +91,13 @@ is a preview feature, and every worker uses your quota for its model.
 Known gap: when the model starts a dev skill on its own, without your message naming it, no hook
 fires, so the skill works from the session-start snapshot or inspects Git itself.
 
-Known limitation: the bodies of `dev-execute-plan` and `dev-write-plan` exceed agy's 24000-byte
+Known limitation: the bodies of `dev:execute-plan` and `dev:write-plan` exceed agy's 24000-byte
 skill body limit. `agy plugin validate` warns that only the first 24000 bytes are loaded, so
 `agy plugin validate --strict` fails for the dev plugin only; it passes without `--strict`, and
-the other plugins pass with it. In agy 1.5.32 CLI sessions the agent reads `SKILL.md` as a file
-and received the full text. A surface that loads only the first 24000 bytes of a skill body would
-miss the end of those two skills.
+the other plugins pass with it. In agy 1.6.0 a slash command loads the first 24000 bytes and ends
+the text with a `<truncated … bytes>` marker. The start contract at the top of each dev skill
+tells the agent to read `SKILL.md` as a file in full when it sees that marker, so the skills
+depend on the agent following that instruction.
 
 ## Update or remove
 

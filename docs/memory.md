@@ -6,7 +6,7 @@ The `memory` plugin gives Claude Code, fx and agy one local set of editable Mark
 
 - Claude Code: install `/plugin install memory@plugins` from this marketplace. For a local build, launch `claude --plugin-dir ./dist/plugins/memory`. Check `/hooks` for SessionStart and PreToolUse. Turn off auto memory in `/memory` or set `"autoMemoryEnabled": false` in your user settings, then start a new session. Check project overrides if native memory is still enabled. Turning it off does not delete any notes; preserve old notes before switching.
 - fx: follow [fx installation](fx.md), selecting `memory` if installing a subset. From a generated marketplace root use `node install-fx.mjs memory`. Review `fx hook list` in the intended workspace, then run `fx hook trust` yourself only if you trust all listed hooks. Restart. Registration is separate from mod installation. `--no-hooks` leaves existing registrations alone.
-- agy: follow [agy installation](agy.md), selecting `memory` if installing a subset. From a generated marketplace root use `node install-agy.mjs memory`. The plugin registers its `SessionStart` hook itself and agy runs it whenever the plugin is enabled; `agy plugin disable memory` turns it off. Start a new conversation after installing. In agy the skills are `memory-manage` and `memory-review`; name one in your message.
+- agy: follow [agy installation](agy.md), selecting `memory` if installing a subset. From a generated marketplace root use `node install-agy.mjs memory`. The plugin registers its `SessionStart` hook itself and agy runs it whenever the plugin is enabled; `agy plugin disable memory` turns it off. Start a new conversation after installing. In agy the skills are `/memory:manage` and `/memory:review`.
 - Keep normal host permissions. The helper uses a directory outside the project. A host may ask for approval or block it; inspect the request rather than granting broad file access. Without a running startup hook, automatic recall and the helper command are unavailable.
 
 ## Everyday use
@@ -15,8 +15,8 @@ The startup hook injects the latest personal and current-project indexes, not th
 
 | Intent | Claude Code | fx | agy |
 | --- | --- | --- | --- |
-| Recall, save, correct, forget | `/memory:manage` | `$memory-manage` | `memory-manage` |
-| Review, merge, prune, refresh an index | `/memory:review` | `$memory-review` | `memory-review` |
+| Recall, save, correct, forget | `/memory:manage` | `$memory-manage` | `/memory:manage` |
+| Review, merge, prune, refresh an index | `/memory:review` | `$memory-review` | `/memory:review` |
 
 Try asking Claude to remember a project decision with a short reason. Open fx or agy in the same repository and ask for that reason. Correct the decision there, then open a fresh Claude session and ask again. An already running conversation can still contain old context: explicitly ask to re-read the topic. A separate repository should not see the decision.
 

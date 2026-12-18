@@ -29,7 +29,7 @@ function nativeWrite(input) {
 // agy hook payloads use camelCase keys and name the session `conversationId`.
 function startup(input) {
   const agy = agent === "agy";
-  const skill = { fx: "$memory-manage", agy: "memory-manage" }[agent] ?? "/memory:manage";
+  const skill = { fx: "$memory-manage" }[agent] ?? "/memory:manage";
   const id = agy ? input.conversationId : input.session_id;
   const sid = typeof id === "string" && /^[\w.:-]{1,160}$/.test(id) ? id : `start-${randomUUID()}`;
   const workspace = agy && Array.isArray(input.workspacePaths) && typeof input.workspacePaths[0] === "string"

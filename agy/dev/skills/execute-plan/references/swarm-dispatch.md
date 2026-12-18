@@ -2,7 +2,7 @@
 
 Use this reference on agy only. Claude Code and fx dispatch as `references/delegation.md` describes.
 
-On agy, `dev-execute-plan` delegates implementation to workers of agy's `swarm` tool. This reference replaces the "Dispatch", "Monitor" and "Revise" mechanics of `references/delegation.md`; everything else there still holds. Its "Prompt" section defines what a worker is told, its "Concurrent units" and "Serial fallback" sections decide how many workers a dispatch has and where each one works, and its limit of two revision rounds per unit still applies. The `swarm` tool is available in an ordinary agy session: load no slash command or skill for it, including agy's own swarm skill.
+On agy, `dev:execute-plan` delegates implementation to workers of agy's `swarm` tool. This reference replaces the "Dispatch", "Monitor" and "Revise" mechanics of `references/delegation.md`; everything else there still holds. Its "Prompt" section defines what a worker is told, its "Concurrent units" and "Serial fallback" sections decide how many workers a dispatch has and where each one works, and its limit of two revision rounds per unit still applies. The `swarm` tool is available in an ordinary agy session: load no slash command or skill for it, including agy's own swarm skill.
 
 ## Model
 

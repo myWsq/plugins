@@ -1,5 +1,5 @@
 ---
-name: market-onboard
+name: onboard
 description: "Onboard project-owned Claude Code plugins into a user-selected marketplace using its delivery contract. Use when preparing a plugin for a marketplace, registering a public or private source, or updating a registered version. Resolve the target from the current request or existing user configuration."
 ---
 

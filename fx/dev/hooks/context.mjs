@@ -23,8 +23,9 @@ const AGY_MODEL = /^[A-Za-z0-9 ()._:/-]{1,200}$/;
 const TRANSCRIPT_TAIL_BYTES = 512 * 1024;
 const execFileAsync = promisify(execFile);
 
-// A dev skill named as a whole word: not part of a longer name such as `dev-explorer` or `my-dev-explore`.
-const AGY_SKILL = /(?<![A-Za-z0-9_-])dev-(?:explore|write-plan|execute-plan)(?![A-Za-z0-9_-])/;
+// A dev skill named as a whole word in agy's `plugin:skill` form: not part of a longer name such as
+// `dev:explorer` or `my-dev:explore`. A leading `/` is allowed, as in the slash command `/dev:explore`.
+const AGY_SKILL = /(?<![A-Za-z0-9_:-])dev:(?:explore|write-plan|execute-plan)(?![A-Za-z0-9_-])/;
 
 function inject(event, text) {
   return { hookSpecificOutput: { hookEventName: event, additionalContext: text } };
@@ -239,7 +240,7 @@ async function publishContext(workspace, at, execFileImpl) {
 // of a turn (`invocationNum` 0, which protojson omits as a zero value) that names a dev skill counts.
 // Like fx, a name is not proof of plugin identity, so agy never gets publish facts. The orchestrator
 // block is built from the payload's own `modelName`, never a transcript, at session start and when
-// `dev-explore` or `dev-write-plan` is named, as on Claude Code.
+// `dev:explore` or `dev:write-plan` is named, as on Claude Code.
 function agySkill(input) {
   if (input.hookEventName === "SessionStart") return "session-start";
   if (input.hookEventName !== "PreInvocation" || typeof input.lastUserInput !== "string") return null;
@@ -260,7 +261,7 @@ async function runAgyHook(input, execFileImpl) {
     workspaceContext({ hook_event_name: event, cwd }, at, execFileImpl)
   ]);
   const model = typeof input.modelName === "string" && AGY_MODEL.test(input.modelName) ? input.modelName : null;
-  const orchestrator = model && at !== "dev-execute-plan" ? orchestratorBlock(at, model, AGY_TOP_TIER.test(model)) : null;
+  const orchestrator = model && at !== "dev:execute-plan" ? orchestratorBlock(at, model, AGY_TOP_TIER.test(model)) : null;
   return injectAgy([principles, workspace.text, orchestrator].filter(Boolean).join("\n\n"));
 }
 
