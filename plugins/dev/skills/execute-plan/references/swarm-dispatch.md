@@ -10,11 +10,11 @@ Each execution mode names one model id:
 
 | Execution | Model id |
 | --- | --- |
-| `subagent(hydrogen)` | `gemini-4-hydrogen-high` |
+| `subagent(helium)` | `gemini-helium-high` |
 | `subagent(neon)` | `gemini-4-neon-high` |
 | `subagent(carbon)` | `gemini-4-carbon-high` |
 
-A recorded Claude tier is read by position, as the start contract says: `subagent(sonnet)` is `subagent(hydrogen)`, `subagent(opus)` is `subagent(neon)`, `subagent(fable)` is `subagent(carbon)`. When the user named a model or an effort in this conversation, use it as named instead of the id above. Do not look up the available models first: the `add` itself is the check, and a refusal takes the failure path below.
+A recorded Claude tier is read by position, as the start contract says: `subagent(sonnet)` is `subagent(helium)`, `subagent(opus)` is `subagent(neon)`, `subagent(fable)` is `subagent(carbon)`. When the user named a model or an effort in this conversation, use it as named instead of the id above. Do not look up the available models first: the `add` itself is the check, and a refusal takes the failure path below.
 
 ## Add
 

@@ -80,7 +80,7 @@ nothing and blocks nothing.
 The dev hooks never report whether a pull request can be opened, so on agy the dev skills leave
 the branch unpublished unless you separately ask to publish.
 
-On agy the dev skills offer the execution tiers `hydrogen` (`gemini-4-hydrogen-high`), `neon`
+On agy the dev skills offer the execution tiers `helium` (`gemini-helium-high`), `neon`
 (`gemini-4-neon-high`) and `carbon` (`gemini-4-carbon-high`), in the positions Claude Code gives
 `sonnet`, `opus` and `fable`. A delegated run is a worker of agy's `swarm` tool pinned to the
 tier's model id, and the plan audit is offered with a Carbon reviewer unless the orchestrator

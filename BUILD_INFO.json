@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "builderVersion": "0.51.0",
+  "builderVersion": "0.52.0",
   "namespacedMods": [
     "dev",
     "git",
@@ -8,5 +8,5 @@
     "market",
     "memory"
   ],
-  "sourceRevision": "c529db5d6f760f7fe4476d4a9cf2846d5ad61593"
+  "sourceRevision": "5c6e208542c0e79344823842e8af8ffc341c514d"
 }
