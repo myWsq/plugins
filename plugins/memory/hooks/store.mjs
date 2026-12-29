@@ -4,7 +4,7 @@ import {
   lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, writeFileSync
 } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 
 const root = join(homedir(), ".local/share/agent-memory");
@@ -25,7 +25,8 @@ function git(cwd, ...args) {
 export function projectKey(cwd) {
   let identity;
   try {
-    identity = realpathSync(git(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir"));
+    // Git before 2.31 lacks --path-format and answers relative to the physical directory.
+    identity = realpathSync(resolve(realpathSync(cwd), git(cwd, "rev-parse", "--git-common-dir")));
   } catch (error) {
     if (!error.stderr?.includes("not a git repository")) throw new Error("Cannot identify the project");
     identity = realpathSync(cwd);
